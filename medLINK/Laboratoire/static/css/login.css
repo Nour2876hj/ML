@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #2980b9, #8e44ad);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+}
+.container {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+}
+/* Carte de connexion */
+.login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.6s ease;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Logo et en-tête */
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+.header i {
+    font-size: 65px;
+    background: linear-gradient(135deg, #2980b9, #8e44ad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+.header h1 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.header p {
+    color: #666;
+    font-size: 15px;
+    font-weight: 300;
+}
+/* Messages d'erreur Django */
+.error-messages {
+    background: #fee;
+    border-right: 4px solid #e74c3c;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #c0392b;
+    list-style: none;
+}
+.error-messages li {
+    margin: 5px 0;
+}
+/* Groupes de formulaire */
+.form-group {
+    margin-bottom: 22px;
+    position: relative;
+}
+.form-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+.form-group.focused i {
+    color: #2980b9;
+}
+/* Champs de saisie */
+.form-control {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    border: 2px solid #e1e1e1;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+    background: #f9f9f9;
+}
+.form-control:focus {
+    outline: none;
+    border-color: #2980b9;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.1);
+}
+.form-control::placeholder {
+    color: #aaa;
+    font-weight: 300;
+    font-size: 14px;
+}
+/* Options de connexion */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+}
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #2980b9;
+}
+.forgot-password {
+    color: #2980b9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.forgot-password:hover {
+    color: #8e44ad;
+    text-decoration: underline;
+}
+/* Bouton de connexion */
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(120deg, #2980b9, #8e44ad);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+}
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(41, 128, 185, 0.4);
+}
+.btn-login:active {
+    transform: translateY(0);
+}
+.btn-login i {
+    margin-left: 8px;
+}
+/* Lien d'inscription */
+.signup-link {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+.signup-link p {
+    color: #666;
+    font-size: 14px;
+}
+.signup-link a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.signup-link a:hover {
+    color: #8e44ad;
+    text-decoration: underline;
+}
+/* Version Django CSRF */
+.csrf-token {
+    display: none;
+}
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .login-card {
+        padding: 30px 25px;
+    }
+    .header h1 {
+        font-size: 24px;
+    }
+    .header i {
+        font-size: 55px;
+    }
+}
+@media screen and (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    .login-card {
+        padding: 25px 20px;
+    }
+    .form-control {
+        padding: 14px 15px 14px 45px;
+        font-size: 14px;
+    }
+    .btn-login {
+        padding: 14px;
+    }
+    .options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .header h1 {
+        font-size: 22px;
+    }
+}
+@media screen and (max-width: 320px) {
+    .login-card {
+        padding: 20px 15px;
+    }
+    .header i {
+        font-size: 45px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
+}
+/* Support des écrans très larges */
+@media screen and (min-width: 1920px) {
+    .container {
+        max-width: 500px;
+    }
+    .login-card {
+        padding: 50px 45px;
+    }
+    .form-control {
+        padding: 18px 20px 18px 55px;
+        font-size: 16px;
+    }
+    .btn-login {
+        padding: 18px;
+        font-size: 18px;
+    }
+}
+/* Mode paysage sur mobile */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 10px;
+    }
+    .login-card {
+        padding: 20px;
+    }
+    .header {
+        margin-bottom: 20px;
+    }
+    .header i {
+        font-size: 40px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+}
+/* Animation de chargement */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
