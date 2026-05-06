@@ -1,0 +1,404 @@
+
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Connexion|Laboratoire</title>
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Police moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <!-- En-tête -->
+            <div class="header">
+                <h1>medLINK</h1>
+                <h2>Bienvenue</h2>
+                <p>Connectez-vous à votre compte</p>
+            </div>
+
+            <!-- Messages d'erreur Django -->
+            {% if form.errors %}
+            <ul class="error-messages">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Formulaire de connexion Django -->
+            <form method="post" id="loginForm">
+                {% csrf_token %}
+                
+                <!-- Champ Nom d'utilisateur -->
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" 
+                           class="form-control" 
+                           name="username" 
+                           placeholder="Nom d'utilisateur" 
+                           required 
+                           autofocus>
+                </div>
+
+                <!-- Champ Mot de passe -->
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" 
+                           class="form-control" 
+                           name="password" 
+                           placeholder="Mot de passe" 
+                           required>
+                </div>
+
+                <!-- Bouton de connexion -->
+                <button type="submit" class="btn-login" id="submitBtn">
+                    <span>Se connecter</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg,rgb(253, 248, 255), rgb(246, 212, 255), #998ee7,rgb(137, 107, 196),rgb(26, 1, 116));
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+}
+.container {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+}
+/* Carte de connexion */
+.login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.6s ease;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Logo et en-tête */
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+.header i {
+    font-size: 65px;
+    background: linear-gradient(135deg, #998ee7, rgb(246, 212, 255));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+.header h1 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.header p {
+    color: #666;
+    font-size: 15px;
+    font-weight: 300;
+}
+/* Messages d'erreur Django */
+.error-messages {
+    background: #fee;
+    border-right: 4px solid #e74c3c;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #c0392b;
+    list-style: none;
+}
+.error-messages li {
+    margin: 5px 0;
+}
+/* Groupes de formulaire */
+.form-group {
+    margin-bottom: 22px;
+    position: relative;
+}
+.form-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+.form-group.focused i {
+    color: rgb(26, 1, 116);
+}
+/* Champs de saisie */
+.form-control {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    border: 2px solid #e1e1e1;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+    background: #f9f9f9;
+}
+.form-control:focus {
+    outline: none;
+    border-color: rgb(26, 1, 116);
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.1);
+}
+.form-control::placeholder {
+    color: #aaa;
+    font-weight: 300;
+    font-size: 14px;
+}
+/* Options de connexion */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+}
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: rgb(26, 1, 116);
+}
+.forgot-password {
+    color: rgb(26, 1, 116);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.forgot-password:hover {
+    color: #8e44ad;
+    text-decoration: underline;
+}
+/* Bouton de connexion */
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(120deg, rgb(246, 212, 255), #998ee7);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+}
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(41, 128, 185, 0.4);
+}
+.btn-login:active {
+    transform: translateY(0);
+}
+.btn-login i {
+    margin-left: 8px;
+}
+/* Lien d'inscription */
+.signup-link {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+.signup-link p {
+    color: #666;
+    font-size: 14px;
+}
+.signup-link a {
+    color: rgb(26, 1, 116);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.signup-link a:hover {
+    color: #8e44ad;
+    text-decoration: underline;
+}
+/* Version Django CSRF */
+.csrf-token {
+    display: none;
+}
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .login-card {
+        padding: 30px 25px;
+    }
+    .header h1 {
+        font-size: 24px;
+    }
+    .header i {
+        font-size: 55px;
+    }
+}
+@media screen and (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    .login-card {
+        padding: 25px 20px;
+    }
+    .form-control {
+        padding: 14px 15px 14px 45px;
+        font-size: 14px;
+    }
+    .btn-login {
+        padding: 14px;
+    }
+    .options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .header h1 {
+        font-size: 22px;
+    }
+}
+@media screen and (max-width: 320px) {
+    .login-card {
+        padding: 20px 15px;
+    }
+    .header i {
+        font-size: 45px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
+}
+/* Support des écrans très larges */
+@media screen and (min-width: 1920px) {
+    .container {
+        max-width: 500px;
+    }
+    .login-card {
+        padding: 50px 45px;
+    }
+    .form-control {
+        padding: 18px 20px 18px 55px;
+        font-size: 16px;
+    }
+    .btn-login {
+        padding: 18px;
+        font-size: 18px;
+    }
+}
+/* Mode paysage sur mobile */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 10px;
+    }
+    .login-card {
+        padding: 20px;
+    }
+    .header {
+        margin-bottom: 20px;
+    }
+    .header i {
+        font-size: 40px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+}
+/* Animation de chargement */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+</style>
+<script>
+    document.querySelectorAll('.form-control').forEach(input => {
+    input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+    });
+    
+    input.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
+    });
+});
+// Animation du bouton de soumission
+const form = document.getElementById('loginForm');
+const submitBtn = document.getElementById('submitBtn');
+form.addEventListener('submit', function(e) {
+    submitBtn.innerHTML = '<span class="loading"></span> Connexion...';
+    submitBtn.disabled = true;
+});
+// Validation côté client (optionnelle)
+form.addEventListener('submit', function(e) {
+    const username = document.querySelector('input[name="username"]').value;
+    const password = document.querySelector('input[name="password"]').value;
+    if (!username || !password) {
+        e.preventDefault();
+        alert('Veuillez remplir tous les champs');
+        submitBtn.innerHTML = '<span>Se connecter</span> <i class="fas fa-arrow-right"></i>';
+        submitBtn.disabled = false;
+    }
+});
+</script>
+</html>

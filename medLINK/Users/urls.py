@@ -8,4 +8,5 @@ from django.contrib import admin
 app_name = 'Users'
 urlpatterns = [
     path('', admin.site.urls),
+    
  ]

@@ -11,9 +11,14 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 import socket
+
+from django.templatetags.static import static
 from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
+
+
 hostname=socket.gethostname()
 local_ip=socket.gethostbyname(hostname)
 
@@ -37,13 +42,22 @@ ALLOWED_HOSTS = [local_ip,'127.0.0.1']
 
 INSTALLED_APPS = [
     "unfold",
+    "unfold.contrib.filters",
+    "unfold.contrib.forms",
+    "unfold.contrib.inlines",
+    "unfold.contrib.import_export",
+    "unfold.contrib.guardian",
+    "unfold.contrib.simple_history",
+    "unfold.contrib.location_field",
+    "unfold.contrib.constance",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
+    
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "Statistiques",
+    
     "Users",
     "Laboratoire",
 ]
@@ -51,28 +65,65 @@ UNFOLD={
     'SITE_TITLE':"medLINK",
     "SITE_HEADER":"medLINK",
     "SITE_SYMBOL":"dashboard",
-    "SHOW_HISTORY":False,
-    "COLORS":{
-        #50 100 200 300 400 500 600 700 800 900 950
-        "primary":{
-            "50":"215 219 235",
-            "100":"253 244 255",
-            "500":"111 51 111",
-            "600":"255 107 226",
-            "700":"51 55 111",
-            "900":"73 52 73",  
-        },
-        "base":{
-            "50":"215 219 235",
-            "100":"253 244 255",
-            "500":"110 110 154",
-            "700":"51 55 111",
-            "900":"82 83 97", 
-            "600":"155 143 157", 
-            "800":"137 137 159",
-        },
+    
+    "DASHBOARD_CALLBACK": "Users.views.dashboard_callback",
+    "SCRIPTS": [
+           
+           lambda request: static("js/script.js"),
+    ],
+    "STYLES":[
+       lambda request: static("css/dd.css"),
+    ],
+    "BORDER_RADIUS": "8px",
+    "SIDEBAR":{
+        "show_all_applications": False,
+        "navigation":[{
+            "items":[
+                {
+                    "title":"Les services",
+                    "link": reverse_lazy("admin:Users_service_changelist"),
+                   
+                   
+                },
+            ],
+            
+        },],
+
     },
+                                
+    "COLORS": {
+            "primary": {
+                "50": "#f5f3ff",
+                "100": "#ede9fe",
+                "200": "#ddd6fe",
+                "300": "#c4b5fd",
+                "400": "#a78bfa",
+                "500": "#8b5cf6",  # اللون الأقرب لمنتصف التدرج في الزر
+                "600": "#1E0F8D",  # اللون الأقرب لبداية التدرج
+                "700": "#6d28d9",
+                "800": "#5b21b6",
+                "900": "#4c1d95",
+                "950": "#2e1065",
+            },
+            "base": {
+                "50": "#e7e3f1",   # خلفية البطاقة البيضاء
+                "100": "#f8fafc",
+                "200": "#e2e8f0",  # حدود حقول الإدخال
+                "300": "#cbd5e1",
+                "400": "#94a3b8",  # لون الأيقونات (User/Lock)
+                "500": "#64748b",
+                "600": "#475569",
+                "700": "#334155",
+                "800": "#1e293b",
+                "900": "#0f172a",
+                "950": "#020617",
+            },
+        },
+    
+    
 }
+
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -81,6 +132,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.middleware.locale.LocaleMiddleware",
+    'Users.middleware.UpdateLastSeenMiddleware',
 ]
 
 ROOT_URLCONF = 'medLINK.urls'
@@ -88,7 +141,7 @@ ROOT_URLCONF = 'medLINK.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -107,12 +160,8 @@ WSGI_APPLICATION = 'medLINK.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'medLINK',
-        'USER': 'postgres',
-        'PASSWORD': 'MEDLINK2026',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -147,9 +196,16 @@ USE_I18N = True
 
 USE_TZ = True
 
-
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 AUTH_USER_MODEL = 'Users.User'
+MEDIA_URL = '/media/'
+
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+

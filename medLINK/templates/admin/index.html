@@ -1,0 +1,160 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n %}
+{% load static %}
+{% block title %}
+    {% if subtitle %}
+        {{ subtitle }} |
+    {% endif %}
+
+    {{ title }} | {{ site_title|default:_('Django site admin') }}
+    
+{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+    
+    
+    
+{% endblock %}
+
+{% block content %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div id="toolbar" class="GTR">
+    <form id="changelist-search" x-data="searchForm()" method="get" role="search">
+<div class="ana bg-white border border-base-200 flex flex-row items-center px-3 rounded-default relative shadow-xs w-full focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-primary-600 lg:w-96 dark:bg-base-900 dark:border-base-700">
+ <button type="submit" class="flex items-center focus:outline-hidden" id="searchbar-submit">
+ <span class="material-symbols-outlined md-18 text-base-400 dark:text-base-500">search</span>
+ </button>
+    <input type="text" x-ref="searchInput" placeholder="search..." id="searchbar" class="grow font-medium min-w-0 overflow-hidden p-2 placeholder-font-subtle-light truncate focus:outline-hidden dark:bg-base-900 dark:placeholder-font-subtle-dark dark:text-font-default-dark">         
+</div>
+</form>
+</div>
+<div class="user">
+    
+    <div class="count med" >
+       <a href="/admin/Users/medecin/">
+        
+       <h1 class="fontt">Medecin</h1> 
+        
+        <p class="num">{{ med}} </p>
+        </a> 
+    </div>
+    
+    <div class="count rec">
+        <a href="/admin/Users/receptionniste/">
+    <h1 class="fontt">Receptionniste</h1>
+    <p class="num">{{ rec}} </p>
+</a>
+</div>
+<div class="count inf">
+    <a href="/admin/Users/infirmiere/">
+    <h1 class="fontt">Infirmiere</h1>
+    <p class="num">{{ inf}} </p>
+</a>
+</div>
+<div class="count lab">
+    <a href="/admin/Users/laborantin/">
+    <h1 class="fontt">Laborantin</h1>
+    <p class="num">{{ lab}} </p>
+</a>
+</div>
+<div class="count pat">
+    <a href="/admin/Users/patient/">
+    <h1 class="fontt">Patient</h1>
+    <p class="num">{{ pat}} </p>
+</a>
+</div>
+<div class="count pha">
+    <a href="/admin/Users/pharmacie/">
+    <h1 class="fontt">Pharmacie</h1>
+    <p class="num">{{ pharmacie}} </p>
+</a>
+</div>
+<div class="count cs">
+    <a href="/admin/Users/chefservise/">
+    <h1 class="fontt">Chef service</h1>
+    <p class="num">{{ chafS}} </p>
+</a>
+</div>
+</div>
+<div class="gaa">
+  <table class="tabonlin">
+    <caption>
+    <p style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; color: rgb(75, 33, 147);background-color: rgb(238, 233, 243);height: fit-content;border-radius: 30PX 30PX 0 0;padding: 10PX;">Utilisateurs en ligne</p>
+    </caption> 
+    {%for user in users%}
+    
+    
+    {% if user.is_online%}
+    
+    <tr>
+        <td class="td">
+            <div style="margin-top: 10px; ">
+            <div class="iso">
+                {%if user.profile_picture %}
+            <img class="profile_picture" src="{{user.profile_picture.url}}" alt="profile_picture">
+            {%endif%}
+            <div style="background-color: rgb(140, 255, 159); border-radius: 50%; margin-left: -20PX; width: 15PX; height: 15PX;"></div>
+            </div>
+            </div>
+        </td>
+        <td class="td">{{user.first_name}}{{user.last_name}}</td>
+        {%if user.role == 'ADM' %}
+        <td class="td">Administrator</td>
+        {%endif%}
+        {%if user.role == 'LAB'%}
+        <td class="td">Laborantin</td>
+        {%endif%}
+        {%if user.role == 'INF'%}
+        <td class="td">Infirmiere</td>
+        {%endif%}
+        {%if user.role == 'MED'%}
+        <td class="td">Medecin</td>
+        {%endif%}
+        {%if user.role == 'REC'%}
+        <td class="td">Receptionniste</td>
+        
+        {%endif%}
+        {%if user.role == 'PAT'%}
+        <td class="td">Patient</td>
+        {%endif%}
+        
+    </tr>
+    
+    
+    {%endif%}
+    
+    {%endfor%}
+    
+  </table>
+
+<div class="calendrier-container">
+        <div class="en-tete">
+            <button class="btn-nav" onclick="moisPrecedent()">←</button>
+            <div class="mois-annee" id="moisAnnee"></div>
+            <button class="btn-nav" onclick="moisSuivant()">→</button>
+        </div>
+        <div >
+        <table class="jours-semaine">
+        <tr class="calendrier-jours" >
+            <td class="jour">Lun</td>
+            <td class="jour">Mar</td>
+            <td class="jour">Mer</td>
+            <td class="jour">Jeu</td>
+            <td class="jour">Ven</td>
+            <td class="jour">Sam</td>
+            <td class="jour">Dim</td>
+        </tr>
+        
+        <tr class="calendrier-jours" id="calendrierJours"></tr>
+        </table>
+        </div>
+        
+        
+        
+    </div>
+
+
+{% endblock %}
+</div>
